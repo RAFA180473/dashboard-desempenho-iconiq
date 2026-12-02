@@ -13,7 +13,7 @@ config e estado (um ficheiro <coleção>/<id>.json por documento).
 import argparse, glob, json, os, sys
 
 COLECOES = ['meses', 'vendas', 'avaliacoes', 'alertas']
-DOCS = ['config/avaliacao', 'config/avaliacoes', 'config/extras', 'config/equipa', 'config/vendas', 'estado/recolha']
+DOCS = ['config/avaliacao', 'config/avaliacoes', 'config/extras', 'config/equipa', 'config/vendas', 'estado/recolha', 'estado/verdict']
 
 SHIM = r"""<script>
 /* Site público: cópia só de leitura do dashboard privado. Lê data/db.json; não grava. */

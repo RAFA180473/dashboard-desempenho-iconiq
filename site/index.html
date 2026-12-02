@@ -231,6 +231,12 @@ table.ind tr.ed>td{white-space:normal}
 #tblAl td.nt{white-space:normal;min-width:0;max-width:260px;font-family:var(--f-body);font-size:12px;color:var(--ink-2);text-align:left}
 #tblAl tr.ed>td{background:var(--pop);text-align:left;padding:14px;white-space:normal}
 #tblAl tr.sel{background:var(--accent-soft)}
+.altop{border-color:var(--bad)}
+.altop h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bdg2{display:inline-block;min-width:22px;padding:0 7px;border-radius:999px;background:var(--bad);color:#fff;font-family:var(--f-body);font-size:12px;font-weight:700;line-height:22px;text-align:center;letter-spacing:0}
+#tblAlTop th,#tblAlTop td{text-align:left;cursor:default}
+#tblAlTop td.nt{white-space:normal;font-family:var(--f-body);font-size:12px;color:var(--ink-2)}
+#tblAlTop td.nt b{color:var(--bad)}
 #alTxt{width:100%;min-height:70px;font:13px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
 .al-ed{display:flex;flex-direction:column;gap:8px;max-width:760px}
 .al-ed .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -274,6 +280,8 @@ table.ind tr.ed>td{white-space:normal}
       </div>
     </div>
   </div>
+
+  <div id="alTop" hidden></div>
 
   <div class="ctx" id="ctx"></div>
   <section class="kpis" id="kpis" aria-label="Indicadores do período"></section>
@@ -459,7 +467,7 @@ table.ind tr.ed>td{white-space:normal}
       <div class="xbar">
         <div class="fld"><label for="alMes">Mês do inquérito</label><select id="alMes"></select></div>
         <div class="fld"><label>Loja</label><div class="seg" id="alEst" role="group" aria-label="Loja"></div></div>
-        <div class="fld"><label>Estado</label><div class="seg" id="alSt" role="group" aria-label="Estado da análise"></div></div>
+        <div class="fld" hidden><label>Estado</label><div class="seg" id="alSt" role="group" aria-label="Estado da análise"></div></div>
       </div>
       <section class="kpis" id="alKpis" aria-label="Resumo dos alertas"></section>
       <div class="panel">
@@ -467,7 +475,7 @@ table.ind tr.ed>td{white-space:normal}
         <div class="tbl-wrap"><table id="tblAlKpi" class="plain"><thead></thead><tbody></tbody></table></div>
       </div>
       <div class="panel">
-        <div class="ph"><h2>Classificações negativas · Customer Verdict</h2><span class="note" id="alNote"></span></div>
+        <div class="ph"><h2>Casos em aberto · Customer Verdict</h2><span class="note" id="alNote"></span></div>
         <div class="tbl-wrap"><table id="tblAl" class="plain"><thead></thead><tbody></tbody></table></div>
         <p class="note" id="alRegra"></p>
       </div>
@@ -522,7 +530,7 @@ table.ind tr.ed>td{white-space:normal}
     <div><b>Mês parcial.</b> Quando o último mês tem dados só até um dia (ex.: 1–15 de outubro), a comparação com o ano anterior usa o mesmo intervalo de dias desse mês, recolhido à parte do WheelSys. A frota média desse mês divide pelos dias do intervalo.</div>
     <div><b>Categorias de extras.</b> Seguros e coberturas: FCI, FDW, RDW, WUG e RAP. Upgrades e serviços: UPGR, CBORD, ADD e PPW. Por necessidade do cliente: BBS, CBS, BOO e GPS. Taxas e encargos: YDF, SDF e RAPOR. As duas primeiras são venda comercial e entram na análise por colaborador; as outras duas contam só nos totais de estação e Portugal. Numa categoria, a penetração soma as vendas dos seus produtos: um contrato com dois produtos da categoria conta duas vezes.</div>
     <div><b>Vendas · quadro mensal.</b> Reproduz o Excel IRPD: Net Revenue do Extra Sales Report (List type Check-outs, “Sold by”, todos os utilizadores) dos extras RAP, FCI, CBORD, WUG, UPGR, FDW, ADD, PPW e RDW, somado no mês da Check-in Date, para os colaboradores ativos da lista, cada um na sua loja. Atualizado todos os dias a partir do WheelSys: os check-outs do mês corrente e do mês anterior são relidos, por isso contratos prolongados, fechados mais cedo ou com estornos mudam o valor já registado. Difere das Extras Sales dos outros separadores, que usam a lista por Check-ins e a estação de check-out.</div>
-    <div><b>Alertas.</b> Respostas do Customer Verdict com a recomendação ou qualquer das cinco notas do aluguer igual ou inferior a 6 (escala 0–10), por loja de check-out e colaborador do check-out. Cada alerta pode ser marcado como analisado, com a análise e a ação tomada; acompanhados desde janeiro de 2026. O botão “Verdict” abre o Action Centre do Customer Verdict na loja do alerta (casos abertos), onde se responde ao cliente; só aparecem lá os clientes que pediram contacto.</div>
+    <div><b>Alertas.</b> Respostas do Customer Verdict com a recomendação ou qualquer das cinco notas do aluguer igual ou inferior a 6 (escala 0–10), por loja de check-out e colaborador do check-out. Cada alerta pode ser marcado como analisado, com a análise e a ação tomada; acompanhados desde janeiro de 2026. A lista e a caixa no topo mostram só as negativas em aberto, isto é, com caso aberto no Action Centre do Customer Verdict (clientes que pediram contacto). O botão “Customer Verdict” abre a página de início de sessão do Customer Verdict, onde se responde ao cliente.</div>
     <div><b>Avaliação individual.</b> Seis critérios do Mapa Mensal (Apresentação 10 %, Assiduidade 10 %, Disponibilidade 15 %, Procedimentos 20 %, Vertente comercial 20 %, Proatividade e autonomia 25 %), cada um de 1 a 5; nota = soma de peso × pontuação ÷ 5. Nota final = chefia e autoavaliação ponderadas pelo peso definido em “Regras e formulário”; sem avaliação da chefia não há prémio calculado. Prémio de desempenho = taxa × vendas ao balcão da estação × % do colaborador × nota final, menos penalização. A % do colaborador é atribuída por cada Branch Manager, de acordo com o desempenho comercial de cada colaborador; não é calculada pela quota de vendas, e sem % atribuída não há prémio calculado. Vendas ao balcão = Extras Sales (WUG, FCI, FDW, PPW, RDW, RAP, CBORD, ADD e UPGR, “Sold by”) dos colaboradores elegíveis da estação. Diretos = taxa × Diretos do colaborador no mês.</div>
   </footer>
 </div>
@@ -707,7 +715,7 @@ function showTab(){
   for(const t of ['est','eq','ext','vq','vv','av','al','ind'])$('tab-'+t).hidden=t!==S.tab;
   const proprio=S.tab==='vq'||S.tab==='al'; // o quadro de vendas e os alertas têm o seu próprio mês e loja
   for(const id of ['fAno','fMes','fEst','fCol'])$(id).parentElement.hidden=proprio;
-  { const nb=alPend(), b=document.querySelector('#tabs [data-tab="al"]'); if(b) b.innerHTML='Alertas'+(nb?`<span class="bdg" aria-label="${nb} por analisar">${nb}</span>`:''); }
+  { const nb=alPend(), b=document.querySelector('#tabs [data-tab="al"]'); if(b) b.innerHTML='Alertas'+(nb?`<span class="bdg" aria-label="${nb} em aberto">${nb}</span>`:''); drawAlTop(); }
   $('ctx').hidden=proprio; if(S.tab==='vq')drawVendas(); if(S.tab==='al')drawAl();
   $('kpis').hidden=S.tab==='ind'||proprio;
   if(S.tab==='av'){$('mAv').value=S.mAv;drawAv();}
@@ -1134,7 +1142,7 @@ function drawInd(){
     const L=e.L.filter(o=>S.col<0||o.c===S.col); if(!L.length)return '';
     const aviso=e.pctFalta?` · <b style="color:var(--warn)">% do funcionário por atribuir: ${e.pctFalta}</b>`:Math.abs(e.pctSum-1)>0.005&&e.L.some(o=>o.g.pct!=null)?` · <b style="color:var(--warn)">% dos colaboradores soma ${nf1.format(e.pctSum*100)} %</b>`:'';
     return `<div class="panel"><div class="st-head"><h2><i style="background:${stC[e.i]}"></i>${e.nome}</h2>
-      <div class="nums"><span>Vendas ao balcão <b>${eur(e.base)}</b></span><span>Prémio disponível <b>${eur(e.pool)}</b></span><span>Atribuído <b>${eur(e.L.reduce((s,o)=>s+(o.premio||0),0))}</b></span><span>Penetração comercial da estação <b>${pct(e.ref.pen)}</b>${aviso}</span></div></div>
+      <div class="nums"><button class="btn" data-a="todas" data-e="${e.i}" ${ACFG.formUrl?'title="Copia, de uma vez, a mensagem com o link para cada colaborador da loja que ainda não respondeu"':'disabled title="Guarde primeiro o link do formulário"'}>Mensagens da loja</button><span>Vendas ao balcão <b>${eur(e.base)}</b></span><span>Prémio disponível <b>${eur(e.pool)}</b></span><span>Atribuído <b>${eur(e.L.reduce((s,o)=>s+(o.premio||0),0))}</b></span><span>Penetração comercial da estação <b>${pct(e.ref.pen)}</b>${aviso}</span></div></div>
       <div class="tbl-wrap"><table class="ind"><thead><tr><th>Colaborador</th><th>Vendas balcão</th><th>% func.</th><th>Auto</th><th>Chefia</th><th>Desvio</th><th>Nota final</th><th>Prémio</th><th>Diretos</th><th>Total</th><th></th></tr></thead><tbody>`
       +L.map(o=>{
         const ed=S.indEd===o.nome, lk=linkForm(o,Mo.key);
@@ -1170,6 +1178,9 @@ function drawInd(){
   const porNome=Object.fromEntries(Mo.rows.map(o=>[o.nome,o]));
   $('indStations').querySelectorAll('button[data-a]').forEach(b=>b.onclick=async()=>{
     const o=porNome[b.dataset.n], a=b.dataset.a;
+    const msgDe=x=>{const pn=x.nome.split(' ').slice(1).join(' ')||x.nome; return `Olá ${pn}, segue o link para a tua autoavaliação de ${mesTxt}. São seis perguntas e demora cerca de 3 minutos: ${linkForm(x,Mo.key)}`;};
+    if(a==='todas'){const e=vis.find(x=>x.i===+b.dataset.e), L=e?e.L.filter(x=>x.el&&x.auto==null&&linkForm(x,Mo.key)):[];
+      if(!L.length){b.textContent='Ninguém por responder';return;} copiar(L.map(msgDe).join('\n\n'),b,L.length+' mensagens copiadas');return;}
     if(a==='ed'){S.indEd=S.indEd===o.nome?null:o.nome;drawInd();return;}
     if(a==='link'){copiar(linkForm(o,Mo.key),b,'Link copiado');return;}
     if(a==='msg'){const pn=o.nome.split(' ').slice(1).join(' ')||o.nome;
@@ -1345,10 +1356,32 @@ function vqModelo(){
 /* ---------- Alertas: classificações negativas do Customer Verdict ----------
    Negativa = recomendação ou qualquer das 5 notas ≤ 6 (Nuno, 26/11/2026). Estado da análise no db: alertas/<mês>-<nº contrato>. */
 const AL_DESDE='2026-01'; // os alertas são acompanhados a partir de janeiro de 2026 (pedido do Nuno, 27/11/2026); os meses anteriores ficam como histórico
-const AL_VERDICT='https://dashboard.customer-verdict.com/autounion/'; // botão "Verdict": abre o Customer Verdict para responder ao cliente
+const AL_LOGIN='https://dashboard.customer-verdict.com/autounion/login'; // botão "Verdict": abre o Customer Verdict para responder ao cliente
 const AL_ITENS=[['Recom.','Recomendação'],['Reserva','Reserva'],['Levant.','Levantamento'],['Viatura','Estado da viatura'],['Limpeza','Limpeza'],['Devol.','Devolução']];
 function alEstado(a){const s=window.__al&&window.__al.docs.get(a.id); return s&&s.estado==='analisado'?s:null;}
-function alPend(){return (D.alertas||[]).filter(a=>a.mes>=AL_DESDE&&!alEstado(a)).length;}
+/* Em aberto = contrato com caso aberto no Action Centre do Customer Verdict (pedido do Nuno, 02/12/2026).
+   Lista no db: estado/verdict = {at, ab:{LXAAPT:[nº contrato],OPTAPT:[…],FAOAPT:[…]}}. */
+function alAbSet(){const d=window.__al&&window.__al.ab; if(!d||!d.ab||typeof d.ab!=='object')return null; const s=new Set(); for(const k in d.ab)for(const r of (Array.isArray(d.ab[k])?d.ab[k]:[]))s.add(+r); return s;}
+function alAberto(a,s){return !!s&&a.ra!=null&&s.has(+a.ra);}
+function alAbertos(){const s=alAbSet(); return s?(D.alertas||[]).filter(a=>alAberto(a,s)).sort((a,b)=>(b.dt||b.mes).localeCompare(a.dt||a.mes)||(b.ra||0)-(a.ra||0)):[];}
+function alAbertosTodos(){const d=window.__al&&window.__al.ab, V=alAbertos(); if(!d||!d.ab||typeof d.ab!=='object')return V; const tem=new Set(V.map(a=>+a.ra));
+  EST.forEach((e,i)=>{for(const r of (Array.isArray(d.ab[e.cod])?d.ab[e.cod]:[]))if(!tem.has(+r)){tem.add(+r);V.push({id:'ab-'+r,mes:'',ra:+r,est:i,n:[null,null,null,null,null,null],dt:null,col:null,sem:true});}});
+  return V.sort((a,b)=>(b.sem?1:0)-(a.sem?1:0)||(b.dt||b.mes).localeCompare(a.dt||a.mes)||(b.ra||0)-(a.ra||0));}
+function alPend(){return alAbertosTodos().length;}
+function drawAlTop(){
+  const el=$('alTop'); if(!el)return; const V=S.tab==='al'?[]:alAbertosTodos();
+  if(!V.length){el.hidden=true;el.innerHTML='';return;}
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const lab=k=>MESES[+k.slice(5)-1]+' '+k.slice(0,4), dmy=d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4), d=window.__al.ab;
+  const porLoja=EST.map((e,i)=>[e.nome,V.filter(a=>a.est===i).length]).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(' · ');
+  el.innerHTML=`<div class="panel altop"><div class="ph"><h2>Casos em aberto no Customer Verdict <span class="bdg2">${V.length}</span></h2>
+    <div class="acts"><button class="btn" id="alTopVer">Ver alertas</button><a class="btn pri" href="${AL_LOGIN}" target="_blank" rel="noopener">Login to Customer Verdict ↗</a></div></div>
+    <div class="tbl-wrap"><table id="tblAlTop" class="plain"><thead><tr><th>Data</th><th>Loja</th><th>Contrato</th><th>Colaborador (check-out)</th><th>Notas ≤ 6</th></tr></thead><tbody>`
+    +V.map(a=>`<tr><td>${a.sem?'—':a.dt?dmy(a.dt):lab(a.mes)}</td><td><span class="est-tag"><i style="background:var(--st-${a.est+1})"></i>${EST[a.est].nome}</span></td><td>${'RNT-'+a.ra}</td><td class="name">${a.col?esc(a.col):'<span class="note">não identificado</span>'}</td><td class="nt">${a.sem?'<span class="note">resposta ainda não recolhida</span>':a.n.map((v,i)=>v!=null&&v<=6?AL_ITENS[i][1]+' <b>'+num(v)+'</b>':null).filter(Boolean).join(' · ')}</td></tr>`).join('')
+    +`</tbody></table></div><p class="note">${porLoja} · todos os casos abertos no Action Centre do Customer Verdict, com as notas ≤ 6 de cada resposta${d&&d.at?' · casos abertos lidos em '+dmy(String(d.at).slice(0,10)):''}.</p></div>`;
+  el.hidden=false;
+  $('alTopVer').onclick=()=>{S.tab='al';try{localStorage.setItem('iconiq-tab',S.tab)}catch(e){};showTab();window.scrollTo(0,0);};
+}
 function drawAl(){
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const A=D.alertas||[];
@@ -1365,12 +1398,14 @@ function drawAl(){
   $('alSt').innerHTML=[['pend','Por analisar'],['ok','Analisados'],['all','Todos']].map(([v,t])=>`<button data-s="${v}" aria-pressed="${v===S.alSt}">${t}</button>`).join('');
   $('alSt').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.alSt=b.dataset.s;S.alEdit=null;drawAl();});
   const noMes=a=>S.alMes==='todos'?a.mes>=AL_DESDE:a.mes===S.alMes, naLoja=a=>S.alEst<0||a.est===S.alEst;
-  const base=A.filter(a=>noMes(a)&&naLoja(a));
+  const base=A.filter(a=>noMes(a)&&naLoja(a)), AB=alAbSet(), ABd=window.__al&&window.__al.ab;
   const nOk=base.filter(alEstado).length, nPend=base.filter(a=>a.mes>=AL_DESDE&&!alEstado(a)).length, nDet=base.filter(a=>a.n[0]!=null&&a.n[0]<=6).length;
   let resp=0; for(const [k,v] of Object.entries(D.alResp||{})){const [m,e]=k.split('|'); if((S.alMes==='todos'?m>=AL_DESDE:m===S.alMes)&&(S.alEst<0||+e===S.alEst))resp+=v;}
   const card=(l,v,d,hl)=>`<div class="kpi${hl?' hl':''}"><span class="l">${l}</span><span class="v">${v}</span><span class="d"><span>${d}</span></span></div>`;
-  $('alKpis').innerHTML=card('Por analisar',num(nPend),nPend?'classificações sem análise registada':(S.alMes!=='todos'&&S.alMes<AL_DESDE?'mês anterior ao início dos alertas':'tudo analisado'),true)
-    +card('Analisadas',num(nOk),base.length?pct(nOk/base.length)+' das negativas':'—')
+  const TODOS=alAbertosTodos().filter(a=>naLoja(a)&&(S.alMes==='todos'||a.mes===S.alMes)), nAb=TODOS.filter(a=>!a.sem).length;
+  let nCasos=0; if(AB&&ABd)EST.forEach((e,i)=>{if(S.alEst<0||S.alEst===i)nCasos+=(ABd.ab[e.cod]||[]).length;});
+  $('alKpis').innerHTML=card('Negativas em aberto',AB?num(nAb):'—',AB?(nAb?'com caso aberto no Customer Verdict':'nenhuma negativa com caso aberto'):'casos abertos ainda não recolhidos',true)
+    +card('Casos abertos no Verdict',AB?num(nCasos):'—',AB?'no Action Centre, com ou sem nota negativa':'—')
     +card('Respostas negativas',num(base.length),resp?pct(base.length/resp)+' de '+num(resp)+' respostas':'—')
     +card('Detratores NPS',num(nDet),'recomendação 0–6');
   { // resumo por KPI e estação: nº de respostas com nota ≤ 6 em cada KPI e % das respostas da loja (segue o mês escolhido; mostra sempre as três lojas)
@@ -1384,8 +1419,8 @@ function drawAl(){
       +'<tr><td class="name">Respostas recebidas</td>'+R.map(x=>`<td>${num(x)}</td>`).join('')+`<td>${num(RT)}</td></tr>`;
     $('alKpiNote').textContent=`nº de respostas com nota ≤ 6 e % das respostas da loja · a vermelho, a loja com maior % · ${S.alMes==='todos'?'desde '+lab(AL_DESDE).toLowerCase():lab(S.alMes)}`;
   }
-  const vis=base.filter(a=>S.alSt==='all'||(S.alSt==='ok'?!!alEstado(a):!alEstado(a)))
-    .sort((a,b)=>(b.dt||b.mes).localeCompare(a.dt||a.mes)||(b.ra||0)-(a.ra||0));
+  const vis=TODOS.slice()
+    ;
   const pode=window.__pode!==false&&!!window.__db;
   const tag=i=>`<span class="est-tag"><i style="background:var(--st-${i+1})"></i>${EST[i].nome}</span>`;
   const nota=v=>`<td class="${v!=null&&v<=6?'ko':''}">${v==null?'—':num(v)}</td>`;
@@ -1394,11 +1429,11 @@ function drawAl(){
   const linhas=[];
   for(const a of vis){
     const s=alEstado(a), aberto=S.alEdit===a.id, ant=window.__al&&window.__al.docs.get(a.id);
-    linhas.push(`<tr${aberto?' class="sel"':''}><td>${a.dt?dmy(a.dt):lab(a.mes)}</td><td>${tag(a.est)}</td><td>${a.ra!=null?'RNT-'+a.ra:'—'}</td><td class="name">${a.col?esc(a.col):'<span class="note">não identificado</span>'}</td>`
+    linhas.push(`<tr${aberto?' class="sel"':''}><td>${a.sem?'—':a.dt?dmy(a.dt):lab(a.mes)}</td><td>${tag(a.est)}</td><td>${a.ra!=null?'RNT-'+a.ra:'—'}</td><td class="name">${a.col?esc(a.col):'<span class="note">não identificado</span>'}</td>`
       +a.n.map(nota).join('')
-      +`<td>${s?'<span class="pill ok">Analisado</span>':a.mes<AL_DESDE?'<span class="pill no">Histórico</span>':'<span class="pill wait">Por analisar</span>'}</td>`
+      +`<td>${a.sem?'<span class="pill no">Resposta por recolher</span>':s?'<span class="pill ok">Analisado</span>':a.mes<AL_DESDE?'<span class="pill no">Histórico</span>':'<span class="pill wait">Por analisar</span>'}</td>`
       +`<td class="nt">${ant&&ant.nota?esc(ant.nota):''}</td>`
-      +`<td><div class="acts">${pode?`<button class="btn${s?'':' pri'}" data-al="${esc(a.id)}">${aberto?'Fechar':s?'Ver':'Analisar'}</button>`:''}<a class="btn" href="${AL_VERDICT}actions?loc=10789-${EST[a.est].cod}&cases=open&sort=xxx" target="_blank" rel="noopener" title="Abrir o Action Centre do Customer Verdict (${EST[a.est].nome}, casos abertos) para responder ao cliente${a.ra!=null?' — procurar RNT-'+a.ra:''}">Verdict ↗</a></div></td></tr>`);
+      +`<td><div class="acts">${pode&&!a.sem?`<button class="btn${s?'':' pri'}" data-al="${esc(a.id)}">${aberto?'Fechar':s?'Ver':'Analisar'}</button>`:''}<a class="btn" href="${AL_LOGIN}" target="_blank" rel="noopener" title="Login to Customer Verdict, para responder ao cliente${a.ra!=null?' — procurar RNT-'+a.ra:''}">Customer Verdict ↗</a></div></td></tr>`);
     if(aberto){
       const quando=ant&&ant.at?` · ${ant.estado==='analisado'?'analisado':'atualizado'} em ${dmy(ant.at.slice(0,10))} às ${ant.at.slice(11,16)}`:'';
       linhas.push(`<tr class="ed"><td colspan="13"><div class="al-ed">
@@ -1408,7 +1443,7 @@ function drawAl(){
       </div></td></tr>`);
     }
   }
-  $('tblAl').querySelector('tbody').innerHTML=linhas.join('')||`<tr><td colspan="13" style="text-align:left">${S.alSt==='pend'?'Nada por analisar nesta seleção.':'Sem classificações negativas nesta seleção.'}</td></tr>`;
+  $('tblAl').querySelector('tbody').innerHTML=linhas.join('')||`<tr><td colspan="13" style="text-align:left">${AB?'Sem classificações negativas em aberto no Customer Verdict nesta seleção.':'A lista de casos abertos do Customer Verdict ainda não foi recolhida.'}</td></tr>`;
   $('tblAl').querySelectorAll('button[data-al]').forEach(b=>b.onclick=()=>{const id=b.dataset.al; if(S.alEdit===id){S.alEdit=null;}else{S.alEdit=id;const x=window.__al&&window.__al.docs.get(id);S.alDraft=x&&x.nota||'';} drawAl();});
   const a=vis.find(x=>x.id===S.alEdit);
   if(a&&$('alTxt')){
@@ -1423,8 +1458,8 @@ function drawAl(){
     if($('alReab'))$('alReab').onclick=()=>grava('pendente');
     $('alCanc').onclick=()=>{S.alEdit=null;S.alDraft='';drawAl();};
   }
-  $('alNote').textContent=`${vis.length} de ${base.length} · ${S.alEst<0?'Portugal':EST[S.alEst].nome} · ${S.alMes==='todos'?'desde '+lab(AL_DESDE).toLowerCase():lab(S.alMes)}`;
-  $('alRegra').innerHTML='<b>Classificação negativa</b> = resposta do Customer Verdict com a recomendação ou qualquer das cinco notas do aluguer (reserva, levantamento, estado da viatura, limpeza, devolução) igual ou inferior a 6, em escala de 0 a 10. Notas ≤ 6 a vermelho. Data = dia em que o cliente respondeu ao inquérito (mês, nas respostas recolhidas antes da atualização diária). Colaborador = quem fez o check-out do contrato (RA Number), quando o contrato já está fechado no WheelSys. Atualizado todos os dias com a recolha do Customer Verdict; o número no separador conta as classificações por analisar desde '+lab(AL_DESDE).toLowerCase()+'.';
+  $('alNote').textContent=`${vis.length} em aberto (${nAb} com nota negativa) · ${S.alEst<0?'Portugal':EST[S.alEst].nome} · ${S.alMes==='todos'?'todos os meses':lab(S.alMes)}${ABd&&ABd.at?' · casos abertos lidos em '+dmy(String(ABd.at).slice(0,10)):''}`;
+  $('alRegra').innerHTML='<b>Classificação negativa</b> = resposta do Customer Verdict com a recomendação ou qualquer das cinco notas do aluguer (reserva, levantamento, estado da viatura, limpeza, devolução) igual ou inferior a 6, em escala de 0 a 10. Notas ≤ 6 a vermelho. Data = dia em que o cliente respondeu ao inquérito (mês, nas respostas recolhidas antes da atualização diária). Colaborador = quem fez o check-out do contrato (RA Number), quando o contrato já está fechado no WheelSys. Atualizado todos os dias com a recolha do Customer Verdict; <b>Em aberto</b> = contrato com caso aberto no Action Centre do Customer Verdict (clientes que pediram contacto); só essas aparecem nesta lista, e o número no separador conta-as.';
 }
 
 function drawVendas(){
@@ -1556,6 +1591,7 @@ function construir(docs,equipa,prodNomes,avCfg,prodCats,aval,avalCfg){
   db.collection('vendas').onSnapshot(snap=>{window.__vd.docs=new Map(snap.docs.filter(d=>d.exists).map(d=>[d.id,d.data()])); if(temDocs) render();},()=>{});
   db.doc('config/vendas').onSnapshot(x=>{window.__vd.cfg=x.exists?x.data():null; if(temDocs) render();},()=>{});
   window.__al=window.__al||{docs:new Map()}; // Alertas: estado da análise das classificações negativas
+  db.doc('estado/verdict').onSnapshot(x=>{window.__al.ab=x.exists?x.data():null; if(temDocs) render();},()=>{});
   db.collection('alertas').onSnapshot(snap=>{window.__al.docs=new Map(snap.docs.filter(d=>d.exists).map(d=>[d.id,d.data()])); if(temDocs) render();},()=>{});
   db.collection('meses').onSnapshot(snap=>{
     docs=new Map(snap.docs.filter(d=>d.exists).map(d=>[d.id,d.data()])); temDocs=true; render();
